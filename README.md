@@ -1,50 +1,100 @@
-# Welcome to your Expo app 👋
+# Task Tracker App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native task management app built with Expo, SQLite, Redux, and push notifications.
 
-## Get started
+## Features
 
-1. Install dependencies
+### Task List Screen
 
-   ```bash
-   npm install
-   ```
+- View all tasks stored in SQLite database
+- Each task displays title and last updated date
+- Tap a task to open the detail/edit screen
+- Floating "+" button to add new tasks
+- Delete tasks with confirmation dialog
 
-2. Start the app
+### Add/Edit Task Screen
 
-   ```bash
-   npx expo start
-   ```
+- Add new tasks with title (required) and description (optional)
+- Edit existing tasks
+- Save updates both SQLite database and Redux state
+- Delete tasks (in edit mode) removes from both SQLite and Redux
 
-In the output, you'll find options to open the app in a
+### Push Notifications
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Configured with Expo Notifications
+- Shows alerts when notifications are received
+- Test notification sent 5 seconds after app launch
+- Optional: Tap notification to navigate to specific task
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Tech Stack
 
-## Get a fresh project
+- **React Native** with Expo
+- **React Navigation** for screen navigation
+- **Redux Toolkit** for state management
+- **SQLite** (expo-sqlite) for local data storage
+- **Expo Notifications** for push notifications
+- **JavaScript**
 
-When you're ready, run:
+## Project Structure
 
-```bash
-npm run reset-project
+```
+├── App.js                     # Main app component with navigation
+├── screens/
+│   ├── TaskListScreen.js      # Task list with floating + button
+│   └── TaskDetailScreen.js    # Add/Edit task form
+├── store/
+│   ├── store.js              # Redux store configuration
+│   └── tasksSlice.js         # Tasks Redux slice
+├── database/
+│   └── database.js           # SQLite database operations
+└── utils/
+    └── notifications.js      # Push notification handling
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Database Schema
 
-## Learn more
+The app uses SQLite with the following table structure:
 
-To learn more about developing your project with Expo, look at the following resources:
+```sql
+CREATE TABLE tasks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  description TEXT,
+  createdAt TEXT NOT NULL,
+  updatedAt TEXT NOT NULL
+);
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Redux State
 
-## Join the community
+The Redux store manages the tasks state with the following actions:
 
-Join our community of developers creating universal apps.
+- `setTasks` - Load all tasks from database
+- `addTask` - Add new task to state
+- `updateTask` - Update existing task in state
+- `removeTask` - Remove task from state
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Notifications
+
+The app includes push notification functionality:
+
+- Requests notification permissions on startup
+- Shows alerts for received notifications
+- Includes test notification for demonstration
+- Supports navigation to specific tasks via notification data
+
+## Demo
+
+Watch the app in action:
+
+## Features Implemented
+
+✅ Task List Screen with SQLite integration
+✅ Add/Edit Task Screen with form validation
+✅ Redux state management
+✅ SQLite database operations (CRUD)
+✅ Push notifications with alerts
+✅ React Navigation between screens
+✅ Delete confirmation dialogs
+✅ Empty state handling
+✅ Modern UI with floating action button
