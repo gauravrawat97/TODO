@@ -83,9 +83,7 @@ The app includes push notification functionality:
 - Includes test notification for demonstration
 - Supports navigation to specific tasks via notification data
 
-## Demo
 
-Watch the app in action:
 
 ## Features Implemented
 
